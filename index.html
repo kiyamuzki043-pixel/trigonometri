@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentasi Trigonometri: cos(α ± β)</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- KaTeX untuk rendering rumus matematika yang super tajam, cepat, dan rapi -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+body {
+font-family: 'Plus Jakarta Sans', sans-serif;
+background-color: #0B1120;
+color: #F8FAFC;
+overflow: hidden;
+user-select: none;
+}
+/* Penyesuaian ukuran dan spasi KaTeX agar terbaca jelas di video */
+.katex-display {
+margin: 0.45em 0 !important;
+}
+.katex {
+font-size: 1.08em;
+}
+.slide {
+display: none;
+opacity: 0;
+transition: opacity 0.4s ease-in-out;
+height: 100vh;
+width: 100vw;
+}
+.slide.active {
+display: flex;
+opacity: 1;
+}
+/* Animasi Step-by-Step */
+.step {
+opacity: 0;
+transform: translateY(12px);
+transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+pointer-events: none;
+}
+.step.visible {
+opacity: 1;
+transform: translateY(0);
+pointer-events: auto;
+}
+.glass-card {
+background: rgba(30, 41, 59, 0.7);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(148, 163, 184, 0.15);
+}
+.math-highlight {
+color: #FACC15;
+}
+/* Custom Scrollbar untuk jaga-jaga di layar kecil */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+</style>
+</head>
+<body class="relative">
+
+<!-- Progress Bar Atas -->
+<div class="fixed top-0 left-0 w-full h-1.5 bg-slate-800 z-50">
+<div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-yellow-400 to-pink-500 transition-all duration-300" style="width: 12.5%;"></div>
+</div>
+
+<!-- SLIDE 1: COVER -->
+<section class="slide active flex-col justify-center items-center px-12 relative">
+<div class="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+<svg viewBox="0 0 800 800" class="w-[800px] h-[800px] absolute -right-40 -bottom-40 stroke-sky-400 fill-none">
+<circle cx="400" cy="400" r="300" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="400" cy="400" r="200" stroke-width="1"/>
+<line x1="50" y1="400" x2="750" y2="400" stroke-width="1"/>
+<line x1="400" y1="50" x2="400" y2="750" stroke-width="1"/>
+<line x1="400" y1="400" x2="612" y2="188" stroke="#FACC15" stroke-width="3"/>
+</svg>
+</div>
+
+<div class="max-w-4xl text-center z-10">
+<span class="px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-400 text-sm font-semibold tracking-wider uppercase mb-6 inline-block">
+Mata Kuliah Trigonometri • Bab VIII
+</span>
+<h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+Rahasia di Balik Rumus <br>
+<span class="text-yellow-400">$\cos(\alpha \pm \beta)$</span>
+</h1>
+<p class="text-xl md:text-2xl text-slate-300 font-normal mb-10 max-w-2xl mx-auto">
+Pembuktian Geometris Lingkaran Satuan & Cara Menghitung Sudut Istimewa Tanpa Kalkulator
+</p>
+<div class="inline-flex items-center gap-4 px-6 py-3 rounded-xl glass-card text-slate-300 text-base">
+<span>👤 Disusun oleh: <strong class="text-white">[Nama Kamu / NIM]</strong></span>
+</div>
+</div>
+<div class="absolute bottom-8 text-slate-500 text-sm animate-pulse">
+Tekan <kbd class="px-2 py-1 bg-slate-800 rounded text-slate-300">Spasi</kbd> atau <kbd class="px-2 py-1 bg-slate-800 rounded text-slate-300">→</kbd> untuk lanjut
+</div>
+</section>
+
+<!-- SLIDE 2: ILUSTRASI SUDUT -->
+<section class="slide flex-col justify-center px-16">
+<div class="max-w-6xl mx-auto w-full">
+<div class="mb-8">
+<span class="text-sky-400 font-bold tracking-wider uppercase text-sm">Konsep Dasar</span>
+<h2 class="text-4xl font-bold mt-1">Memahami Jumlah & Selisih Dua Sudut</h2>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+<!-- Gambar 8.1a: Jumlah Sudut -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center">
+<h3 class="text-xl font-bold text-yellow-400 mb-4">1. Jumlah Sudut $(\alpha + \beta)$</h3>
+<svg viewBox="0 0 320 240" class="w-full max-w-xs">
+<!-- Sinar OA -->
+<line x1="40" y1="200" x2="290" y2="200" stroke="#94A3B8" stroke-width="2.5"/>
+<text x="295" y="205" fill="#94A3B8" font-size="16" font-weight="bold">A</text>
+<text x="20" y="210" fill="#94A3B8" font-size="16" font-weight="bold">O</text>
+
+<!-- Sinar OB (Sudut alpha) -->
+<g class="step" data-step="1">
+<line x1="40" y1="200" x2="240" y2="90" stroke="#38BDF8" stroke-width="2.5"/>
+<text x="248" y="90" fill="#38BDF8" font-size="16" font-weight="bold">B</text>
+<path d="M 100 200 A 60 60 0 0 0 92 171" fill="none" stroke="#38BDF8" stroke-width="2"/>
+<text x="108" y="190" fill="#38BDF8" font-size="16" font-weight="bold">α</text>
+</g>
+
+<!-- Sinar OC (Sudut beta) -->
+<g class="step" data-step="2">
+<line x1="40" y1="200" x2="140" y2="30" stroke="#F472B6" stroke-width="2.5"/>
+<text x="142" y="24" fill="#F472B6" font-size="16" font-weight="bold">C</text>
+<path d="M 110 161 A 80 80 0 0 0 81 131" fill="none" stroke="#F472B6" stroke-width="2"/>
+<text x="82" y="122" fill="#F472B6" font-size="16" font-weight="bold">β</text>
+</g>
+
+<!-- Gabungan alpha + beta -->
+<g class="step" data-step="3">
+<path d="M 145 200 A 105 105 0 0 0 93 109" fill="none" stroke="#FACC15" stroke-width="3" stroke-dasharray="5 3"/>
+<text x="148" y="145" fill="#FACC15" font-size="16" font-weight="bold">α + β</text>
+</g>
+</svg>
+<p class="text-slate-300 text-center mt-4 text-sm">Menggabungkan dua sudut $\alpha$ dan $\beta$ secara berturut-turut.</p>
+</div>
+
+<!-- Gambar 8.1b: Selisih Sudut -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center">
+<h3 class="text-xl font-bold text-pink-400 mb-4">2. Selisih Sudut $(\alpha - \beta)$</h3>
+<svg viewBox="0 0 320 240" class="w-full max-w-xs">
+<!-- Sinar OD -->
+<line x1="40" y1="200" x2="290" y2="200" stroke="#94A3B8" stroke-width="2.5"/>
+<text x="295" y="205" fill="#94A3B8" font-size="16" font-weight="bold">D</text>
+<text x="20" y="210" fill="#94A3B8" font-size="16" font-weight="bold">O</text>
+
+<!-- Sinar OF (Sudut alpha besar) -->
+<g class="step" data-step="4">
+<line x1="40" y1="200" x2="140" y2="30" stroke="#38BDF8" stroke-width="2.5"/>
+<text x="142" y="24" fill="#38BDF8" font-size="16" font-weight="bold">F</text>
+<path d="M 145 200 A 105 105 0 0 0 93 109" fill="none" stroke="#38BDF8" stroke-width="2"/>
+<text x="148" y="155" fill="#38BDF8" font-size="16" font-weight="bold">α</text>
+</g>
+
+<!-- Sinar OE (Sudut beta) -->
+<g class="step" data-step="5">
+<line x1="40" y1="200" x2="240" y2="90" stroke="#F472B6" stroke-width="2.5"/>
+<text x="248" y="90" fill="#F472B6" font-size="16" font-weight="bold">E</text>
+<path d="M 100 200 A 60 60 0 0 0 92 171" fill="none" stroke="#F472B6" stroke-width="2"/>
+<text x="108" y="190" fill="#F472B6" font-size="16" font-weight="bold">β</text>
+</g>
+
+<!-- Selisih alpha - beta -->
+<g class="step" data-step="6">
+<path d="M 110 161 A 80 80 0 0 0 81 131" fill="none" stroke="#FACC15" stroke-width="3" stroke-dasharray="5 3"/>
+<text x="68" y="118" fill="#FACC15" font-size="16" font-weight="bold">α - β</text>
+</g>
+</svg>
+<p class="text-slate-300 text-center mt-4 text-sm">Sudut besar $\alpha$ dikurangi sudut $\beta$ menghasilkan $\alpha - \beta$.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 3: KOORDINAT PADA LINGKARAN (GAMBAR 8.2) -->
+<section class="slide flex-col justify-center px-16">
+<div class="max-w-6xl mx-auto w-full">
+<div class="mb-6">
+<span class="text-yellow-400 font-bold tracking-wider uppercase text-sm">Langkah 1 Pembuktian</span>
+<h2 class="text-4xl font-bold mt-1">Menentukan Koordinat Titik $P$ dan $Q$</h2>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Visual Lingkaran Satuan (Kiri) -->
+<div class="lg:col-span-6 glass-card p-6 rounded-2xl flex justify-center">
+<svg viewBox="0 0 380 360" class="w-full max-w-md">
+<!-- Sumbu X & Y -->
+<line x1="20" y1="220" x2="360" y2="220" stroke="#64748B" stroke-width="1.5"/>
+<line x1="150" y1="20" x2="150" y2="340" stroke="#64748B" stroke-width="1.5"/>
+<text x="350" y="238" fill="#94A3B8" font-size="14">X</text>
+<text x="135" y="30" fill="#94A3B8" font-size="14">Y</text>
+<text x="135" y="238" fill="#94A3B8" font-size="14">O</text>
+
+<!-- Lingkaran berjari-jari r = 140, pusat (150, 220) -->
+<circle cx="150" cy="220" r="140" fill="none" stroke="#94A3B8" stroke-width="2"/>
+
+<!-- Titik P (sudut beta = 30 deg -> cos=0.866, sin=0.5 -> x=150+121=271, y=220-70=150) -->
+<g class="step" data-step="1">
+<line x1="150" y1="220" x2="271" y2="150" stroke="#38BDF8" stroke-width="2.5"/>
+<line x1="271" y1="150" x2="271" y2="220" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="271" cy="150" r="5" fill="#38BDF8"/>
+<text x="278" y="145" fill="#38BDF8" font-size="14" font-weight="bold">P(x₁, y₁)</text>
+<text x="265" y="238" fill="#38BDF8" font-size="13">P'</text>
+<path d="M 195 220 A 45 45 0 0 0 189 198" fill="none" stroke="#38BDF8" stroke-width="2"/>
+<text x="200" y="212" fill="#38BDF8" font-size="14" font-weight="bold">β</text>
+</g>
+
+<!-- Titik Q (sudut alpha = 70 deg -> cos=0.342, sin=0.94 -> x=150+48=198, y=220-132=88) -->
+<g class="step" data-step="2">
+<line x1="150" y1="220" x2="198" y2="88" stroke="#F472B6" stroke-width="2.5"/>
+<line x1="198" y1="88" x2="198" y2="220" stroke="#F472B6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="198" cy="88" r="5" fill="#F472B6"/>
+<text x="205" y="82" fill="#F472B6" font-size="14" font-weight="bold">Q(x₂, y₂)</text>
+<text x="192" y="238" fill="#F472B6" font-size="13">Q'</text>
+<path d="M 180 220 A 30 30 0 0 0 160 192" fill="none" stroke="#F472B6" stroke-width="2"/>
+<text x="165" y="185" fill="#F472B6" font-size="14" font-weight="bold">α</text>
+</g>
+
+<!-- Garis PQ & Sudut alpha - beta -->
+<g class="step" data-step="3">
+<line x1="198" y1="88" x2="271" y2="150" stroke="#FACC15" stroke-width="2.5" stroke-dasharray="5 3"/>
+<path d="M 210 185 A 70 70 0 0 0 174 154" fill="none" stroke="#FACC15" stroke-width="2"/>
+<text x="188" y="152" fill="#FACC15" font-size="13" font-weight="bold">α - β</text>
+</g>
+</svg>
+</div>
+
+<!-- Penjelasan Aljabar (Kanan) -->
+<div class="lg:col-span-6 space-y-5">
+<div class="step glass-card p-6 rounded-xl border-l-4 border-sky-400" data-step="1">
+<h3 class="text-lg font-bold text-sky-400 mb-2">Perhatikan $\Delta OPP'$ (Sudut $\beta$):</h3>
+<p class="text-slate-200 text-lg">
+$\sin \beta = \frac{y_1}{r} \Rightarrow y_1 = r \sin \beta$ <br>
+$\cos \beta = \frac{x_1}{r} \Rightarrow x_1 = r \cos \beta$
+</p>
+<div class="mt-2 px-3 py-1.5 bg-sky-500/10 rounded text-sky-300 font-semibold">
+Koordinat $P(r \cos \beta, \, r \sin \beta)$
+</div>
+</div>
+
+<div class="step glass-card p-6 rounded-xl border-l-4 border-pink-400" data-step="2">
+<h3 class="text-lg font-bold text-pink-400 mb-2">Perhatikan $\Delta OQQ'$ (Sudut $\alpha$):</h3>
+<p class="text-slate-200 text-lg">
+$\sin \alpha = \frac{y_2}{r} \Rightarrow y_2 = r \sin \alpha$ <br>
+$\cos \alpha = \frac{x_2}{r} \Rightarrow x_2 = r \cos \alpha$
+</p>
+<div class="mt-2 px-3 py-1.5 bg-pink-500/10 rounded text-pink-300 font-semibold">
+Koordinat $Q(r \cos \alpha, \, r \sin \alpha)$
+</div>
+</div>
+
+<div class="step glass-card p-4 rounded-xl border border-yellow-400/40 bg-yellow-400/5" data-step="3">
+<p class="text-yellow-300 font-medium text-base">
+💡 Karena $\angle XOQ = \alpha$ dan $\angle XOP = \beta$, maka sudut apit $\angle POQ = \alpha - \beta$.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4: DUA CARA MENCARI PANJANG PQ^2 -->
+<section class="slide flex-col justify-center px-16">
+<div class="max-w-6xl mx-auto w-full">
+<div class="mb-6">
+<span class="text-yellow-400 font-bold tracking-wider uppercase text-sm">Langkah 2 Pembuktian</span>
+<h2 class="text-4xl font-bold mt-1">Mencari Panjang $PQ^2$ dari 2 Perspektif</h2>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Kolom Kiri: Rumus Jarak -->
+<div class="glass-card p-7 rounded-2xl border-t-4 border-sky-400">
+<h3 class="text-xl font-bold text-sky-400 mb-4">Cara 1: Rumus Jarak Dua Titik</h3>
+<div class="space-y-3 text-base">
+<div class="step" data-step="1">
+$$\begin{aligned} PQ^2 &= (x_2 - x_1)^2 + (y_2 - y_1)^2 \end{aligned}$$
+</div>
+<div class="step" data-step="2">
+$$\begin{aligned} &= (r\cos\alpha - r\cos\beta)^2 + (r\sin\alpha - r\sin\beta)^2 \end{aligned}$$
+</div>
+<div class="step text-slate-300 text-sm bg-slate-800/80 p-3 rounded-lg overflow-x-auto" data-step="3">
+<span class="block text-xs text-sky-300 mb-1">Jabarkan kuadrat & kelompokkan:</span>
+$$\begin{aligned} &= r^2(\underbrace{\sin^2\alpha + \cos^2\alpha}_{1}) + r^2(\underbrace{\sin^2\beta + \cos^2\beta}_{1}) \\ &\quad - 2r^2\sin\alpha\sin\beta - 2r^2\cos\alpha\cos\beta \end{aligned}$$
+</div>
+<div class="step p-3 rounded-xl bg-sky-500/20 border border-sky-400 font-bold text-sky-200" data-step="4">
+$$PQ^2 = 2r^2 - 2r^2\sin\alpha\sin\beta - 2r^2\cos\alpha\cos\beta \quad \dots(1)$$
+</div>
+</div>
+</div>
+
+<!-- Kolom Kanan: Aturan Kosinus -->
+<div class="glass-card p-7 rounded-2xl border-t-4 border-pink-400">
+<h3 class="text-xl font-bold text-pink-400 mb-4">Cara 2: Aturan Kosinus pada $\Delta POQ$</h3>
+<div class="space-y-4 text-base">
+<div class="step" data-step="5">
+$$\begin{aligned} PQ^2 &= OQ^2 + OP^2 - 2(OQ)(OP)\cos\angle POQ \end{aligned}$$
+</div>
+<div class="step text-slate-300" data-step="6">
+<span class="block text-sm mb-1">Substitusi jari-jari $OQ = OP = r$ dan $\angle POQ = \alpha - \beta$:</span>
+$$\begin{aligned} PQ^2 &= r^2 + r^2 - 2(r)(r)\cos(\alpha - \beta) \end{aligned}$$
+</div>
+<div class="step p-3 rounded-xl bg-pink-500/20 border border-pink-400 font-bold text-pink-200 mt-8" data-step="7">
+$$PQ^2 = 2r^2 - 2r^2\cos(\alpha - \beta) \quad \dots(2)$$
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 5: MENEMUKAN RUMUS COS(ALPHA - BETA) -->
+<section class="slide flex-col justify-center px-16">
+<div class="max-w-4xl mx-auto w-full text-center">
+<span class="text-yellow-400 font-bold tracking-wider uppercase text-sm">Langkah 3 Pembuktian</span>
+<h2 class="text-4xl font-bold mt-1 mb-8">Menyamakan Persamaan (1) & (2)</h2>
+
+<div class="glass-card p-8 rounded-2xl space-y-5 text-lg md:text-xl">
+<div class="step" data-step="1">
+$$\text{Persamaan (2)} = \text{Persamaan (1)}$$
+</div>
+<div class="step" data-step="2">
+$$\cancel{2r^2} - 2r^2\cos(\alpha - \beta) = \cancel{2r^2} - 2r^2\sin\alpha\sin\beta - 2r^2\cos\alpha\cos\beta$$
+</div>
+<div class="step text-slate-300" data-step="3">
+$$-2r^2\cos(\alpha - \beta) = -2r^2(\sin\alpha\sin\beta + \cos\alpha\cos\beta)$$
+<p class="text-sm text-sky-400 mt-1">(Bagi kedua ruas dengan $-2r^2$)</p>
+</div>
+<div class="step pt-3" data-step="4">
+<div class="inline-block px-10 py-6 rounded-2xl bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border-2 border-yellow-400 shadow-lg shadow-yellow-400/10">
+<span class="text-sm uppercase tracking-widest text-yellow-300 block mb-2 font-bold">Rumus Selisih Dua Sudut</span>
+<div class="text-2xl md:text-3xl font-extrabold text-yellow-400">
+$$\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$$
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 6: MENURUNKAN COS(ALPHA + BETA) -->
+<section class="slide flex-col justify-center px-16">
+<div class="max-w-5xl mx-auto w-full">
+<span class="text-pink-400 font-bold tracking-wider uppercase text-sm">Pengembangan Rumus</span>
+<h2 class="text-4xl font-bold mt-1 mb-8">Bagaimana dengan $\cos(\alpha + \beta)$?</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+<div class="md:col-span-8 glass-card p-8 rounded-2xl space-y-4 text-lg md:text-xl">
+<div class="step" data-step="1">
+<span class="text-slate-400 text-sm block mb-1">Trik Aljabar: Ubah tanda $(+)$ menjadi pengurangan negatif</span>
+$$\begin{aligned} \cos(\alpha + \beta) &= \cos[\alpha - (-\beta)] \end{aligned}$$
+</div>
+<div class="step" data-step="2">
+<span class="text-slate-400 text-sm block mb-1">Gunakan rumus $\cos(\alpha - \beta)$ sebelumnya:</span>
+$$\begin{aligned} &= \cos\alpha\cos(-\beta) + \sin\alpha\sin(-\beta) \end{aligned}$$
+</div>
+<div class="step" data-step="3">
+$$\begin{aligned} &= \cos\alpha(\cos\beta) + \sin\alpha(-\sin\beta) \end{aligned}$$
+</div>
+<div class="step pt-2" data-step="4">
+<div class="p-5 rounded-xl bg-pink-500/15 border-2 border-pink-400 text-xl md:text-2xl font-extrabold text-pink-300 text-center">
+$$\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$$
+</div>
+</div>
+</div>
+
+<!-- Catatan Sudut Negatif -->
+<div class="md:col-span-4 step glass-card p-6 rounded-2xl border-l-4 border-yellow-400" data-step="3">
+<h4 class="text-yellow-400 font-bold text-lg mb-3">📌 Ingat Identitas Sudut Negatif!</h4>
+<ul class="space-y-3 text-slate-200 text-lg">
+<li class="p-2 bg-slate-800 rounded">$\cos(-\beta) = \cos\beta$</li>
+<li class="p-2 bg-slate-800 rounded">$\sin(-\beta) = -\sin\beta$</li>
+</ul>
+<p class="text-sm text-slate-400 mt-4">
+Perhatikan bahwa pada <strong>kosinus</strong>, tandanya selalu <strong>berlawanan</strong> ($+$ menjadi $-$, dan sebaliknya).
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 7: CONTOH SOAL 1 (DERAJAT) -->
+<section class="slide flex-col justify-center px-16">
+<div class="max-w-4xl mx-auto w-full">
+<span class="text-sky-400 font-bold tracking-wider uppercase text-sm">Penerapan Rumus • Contoh 1</span>
+<h2 class="text-4xl font-bold mt-1 mb-6">Tentukan nilai $\cos 15^\circ$ tanpa kalkulator!</h2>
+
+<div class="glass-card p-8 rounded-2xl space-y-3 text-lg md:text-xl">
+<div class="step p-4 rounded-xl bg-sky-500/10 border border-sky-400/30 mb-2" data-step="1">
+<strong class="text-sky-400">Strategi:</strong> Pecah $15^\circ$ menjadi selisih dua sudut istimewa $\rightarrow$ <span class="text-yellow-300 font-bold">$15^\circ = 45^\circ - 30^\circ$</span>
+</div>
+
+<div class="step flex justify-center" data-step="2">
+$$\begin{aligned} \cos 15^\circ &= \cos(45^\circ - 30^\circ) \end{aligned}$$
+</div>
+<div class="step flex justify-center" data-step="3">
+$$\begin{aligned} &= \cos 45^\circ \cos 30^\circ + \sin 45^\circ \sin 30^\circ \end{aligned}$$
+</div>
+<div class="step flex justify-center" data-step="4">
+$$\begin{aligned} &= \left(\frac{1}{2}\sqrt{2}\right)\left(\frac{1}{2}\sqrt{3}\right) + \left(\frac{1}{2}\sqrt{2}\right)\left(\frac{1}{2}\right) \end{aligned}$$
+</div>
+<div class="step flex justify-center" data-step="5">
+$$\begin{aligned} &= \frac{1}{4}\sqrt{6} + \frac{1}{4}\sqrt{2} \end{aligned}$$
+</div>
+<div class="step flex justify-center pt-2" data-step="6">
+<div class="inline-block px-6 py-3 rounded-xl bg-yellow-400/20 border border-yellow-400 text-yellow-300 font-bold text-2xl">
+$$= \frac{1}{4}(\sqrt{6} + \sqrt{2})$$
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 8: CONTOH SOAL 2 (RADIAN) & KESIMPULAN -->
+<section class="slide flex-col justify-center px-16">
+<div class="max-w-5xl mx-auto w-full">
+<span class="text-pink-400 font-bold tracking-wider uppercase text-sm">Penerapan Rumus • Contoh 2</span>
+<h2 class="text-3xl md:text-4xl font-bold mt-1 mb-6">Tentukan nilai $\cos \dfrac{5\pi}{12}$ dalam Radian!</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+<!-- Penyelesaian Contoh 2 -->
+<div class="md:col-span-7 glass-card p-6 rounded-2xl space-y-3 text-lg">
+<div class="step text-pink-300 font-semibold" data-step="1">
+Pecah pecahan: $\dfrac{5\pi}{12} = \dfrac{2\pi}{12} + \dfrac{3\pi}{12} = \dfrac{\pi}{6} + \dfrac{\pi}{4}$
+</div>
+<div class="step" data-step="2">
+$$\begin{aligned} \cos\left(\frac{\pi}{6} + \frac{\pi}{4}\right) &= \cos\frac{\pi}{6}\cos\frac{\pi}{4} - \sin\frac{\pi}{6}\sin\frac{\pi}{4} \end{aligned}$$
+</div>
+<div class="step" data-step="3">
+$$\begin{aligned} &= \left(\frac{1}{2}\sqrt{3}\right)\left(\frac{1}{2}\sqrt{2}\right) - \left(\frac{1}{2}\right)\left(\frac{1}{2}\sqrt{2}\right) \end{aligned}$$
+</div>
+<div class="step" data-step="4">
+$$\begin{aligned} &= \frac{1}{4}\sqrt{6} - \frac{1}{4}\sqrt{2} = \frac{1}{4}(\sqrt{6} - \sqrt{2}) \end{aligned}$$
+</div>
+</div>
+
+<!-- Kotak Kesimpulan Akhir -->
+<div class="md:col-span-5 step glass-card p-6 rounded-2xl border-2 border-yellow-400/60 bg-slate-900/90" data-step="5">
+<h3 class="text-xl font-extrabold text-yellow-400 mb-4 flex items-center gap-2">
+🎯 Kesimpulan Materi
+</h3>
+<div class="space-y-4 text-base">
+<div class="p-3 rounded-lg bg-slate-800">
+<span class="text-sky-400 text-xs uppercase font-bold">Selisih Sudut</span>
+<div class="font-bold text-white mt-1">$\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$</div>
+</div>
+<div class="p-3 rounded-lg bg-slate-800">
+<span class="text-pink-400 text-xs uppercase font-bold">Jumlah Sudut</span>
+<div class="font-bold text-white mt-1">$\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$</div>
+</div>
+</div>
+<p class="text-center text-slate-300 font-semibold mt-6">
+Terima Kasih! Semoga Bermanfaat 🙏
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- KONTROL NAVIGASI BAWAH -->
+<div class="fixed bottom-5 right-6 flex items-center gap-3 z-50 bg-slate-900/80 backdrop-blur px-4 py-2 rounded-full border border-slate-700/70">
+<span id="slide-counter" class="text-sm font-semibold text-slate-400 mr-2">1 / 8</span>
+<button onclick="prevAction()" class="p-2 rounded-full hover:bg-slate-700 text-slate-200 transition" title="Sebelumnya (Panah Kiri)">
+◀
+</button>
+<button onclick="nextAction()" class="px-4 py-1.5 rounded-full bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-sm transition" title="Lanjut (Spasi / Panah Kanan)">
+Lanjut ▶
+</button>
+<button onclick="toggleFullScreen()" class="p-2 rounded-full hover:bg-slate-700 text-slate-300 text-xs transition" title="Layar Penuh (F11)">
+⛶
+</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let currentSlide = 0;
+
+function updateUI() {
+slides.forEach((s, idx) => {
+s.classList.toggle('active', idx === currentSlide);
+});
+document.getElementById('slide-counter').innerText = `${currentSlide + 1} / ${slides.length}`;
+const progress = ((currentSlide + 1) / slides.length) * 100;
+document.getElementById('progress-bar').style.width = `${progress}%`;
+}
+
+function nextAction() {
+const activeSlide = slides[currentSlide];
+const hiddenSteps = activeSlide.querySelectorAll('.step:not(.visible)');
+
+if (hiddenSteps.length > 0) {
+// Munculkan langkah dengan nomor data-step terkecil berikutnya
+let minStep = Infinity;
+hiddenSteps.forEach(el => {
+const stepNum = parseInt(el.getAttribute('data-step') || '1');
+if (stepNum < minStep) minStep = stepNum;
+});
+hiddenSteps.forEach(el => {
+if (parseInt(el.getAttribute('data-step') || '1') === minStep) {
+el.classList.add('visible');
+}
+});
+} else if (currentSlide < slides.length - 1) {
+currentSlide++;
+updateUI();
+}
+}
+
+function prevAction() {
+const activeSlide = slides[currentSlide];
+const visibleSteps = activeSlide.querySelectorAll('.step.visible');
+
+if (visibleSteps.length > 0) {
+// Sembunyikan langkah dengan nomor data-step terbesar
+let maxStep = -1;
+visibleSteps.forEach(el => {
+const stepNum = parseInt(el.getAttribute('data-step') || '1');
+if (stepNum > maxStep) maxStep = stepNum;
+});
+visibleSteps.forEach(el => {
+if (parseInt(el.getAttribute('data-step') || '1') === maxStep) {
+el.classList.remove('visible');
+}
+});
+} else if (currentSlide > 0) {
+currentSlide--;
+updateUI();
+}
+}
+
+function toggleFullScreen() {
+if (!document.fullscreenElement) {
+document.documentElement.requestFullscreen();
+} else if (document.exitFullscreen) {
+document.exitFullscreen();
+}
+}
+
+// Kontrol Keyboard (Spasi, Panah Kanan, Panah Kiri, Enter)
+document.addEventListener('keydown', (e) => {
+if (e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'Enter') {
+e.preventDefault();
+nextAction();
+} else if (e.code === 'ArrowLeft') {
+e.preventDefault();
+prevAction();
+}
+});
+
+// Render semua rumus matematika setelah halaman & KaTeX siap
+document.addEventListener('DOMContentLoaded', () => {
+const renderMath = () => {
+if (window.renderMathInElement) {
+renderMathInElement(document.body, {
+delimiters: [
+{ left: '$$', right: '$$', display: true },
+{ left: '$', right: '$', display: false }
+],
+throwOnError: false
+});
+} else {
+setTimeout(renderMath, 100);
+}
+};
+renderMath();
+});
+</script>
+</body>
+</html>
